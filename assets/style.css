@@ -1,0 +1,355 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family: Helvetica, Arial, sans-serif;
+    background:#ece7de;
+    overflow-x:hidden;
+}
+
+/* -------------------------------- */
+/* Hintergrund */
+/* -------------------------------- */
+
+.background{
+    position: fixed;
+    inset: 0;
+
+    background-image: url("pics/background.jpg");
+    background-size: cover;
+    background-position: center;
+
+    /*filter: blur(16px) brightness(.65);
+    transform: scale(1.08);
+    z-index: -2;*/
+}
+
+.background::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:rgba(245,240,232,.45);
+}
+
+/* -------------------------------- */
+
+.page{
+
+    width:min(92%,1400px);
+
+    margin:55px auto;
+
+}
+
+
+/* -------------------------------- */
+/* Navigation */
+/* -------------------------------- */
+
+header{
+
+    position:absolute;
+
+    width:calc(min(92%,1400px));
+
+    z-index:100;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:35px 50px;
+
+}
+
+header a{
+
+    color:white;
+
+    text-decoration:none;
+
+    margin-right:25px;
+
+    font-size:.95rem;
+
+    opacity:.9;
+
+}
+
+.logo{
+
+    color:white;
+
+    font-size:2rem;
+
+    font-family:'Cormorant Garamond',serif;
+
+    font-style:italic;
+
+}
+
+.right-nav{
+
+    display:flex;
+
+    gap:18px;
+
+}
+
+
+/* -------------------------------- */
+/* Hero */
+/* -------------------------------- */
+
+.main{
+
+    position:relative;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    min-height:760px;
+
+    box-shadow:
+
+            0 35px 90px rgba(0,0,0,.25);
+
+}
+
+.main img{
+
+    width:100%;
+
+    height:760px;
+
+    object-fit:cover;
+
+    display:block;
+
+}
+
+.overlay{
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+            linear-gradient(
+
+                    rgba(0,0,0,.20),
+
+                    rgba(0,0,0,.35)
+
+            );
+
+}
+
+
+/* -------------------------------- */
+/* Text */
+/* -------------------------------- */
+
+.content{
+
+    position:absolute;
+
+    left:50%;
+
+    bottom:90px;
+
+    transform:translateX(-20%);
+
+    color:white;
+
+}
+
+.content h1{
+    font-family: Helvetica, Arial, sans-serif;
+    font-weight:300;
+    font-size:6rem;
+    line-height:.92;
+    margin-bottom:40px;
+    text-shadow:0 5px 20px rgba(0,0,0,.25);
+}
+
+button{
+
+    background:rgba(255,255,255,.08);
+
+    color:white;
+
+    border:1px solid rgba(255,255,255,.25);
+
+    padding:18px 42px;
+
+    border-radius:50px;
+
+    backdrop-filter:blur(10px);
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+button:hover{
+
+    background:white;
+
+    color:#111;
+
+}
+
+
+/* -------------------------------- */
+/* Linke Karte */
+/* -------------------------------- */
+
+.card{
+
+    position:absolute;
+
+    left:40px;
+
+    bottom:40px;
+
+    width:220px;
+
+    background:rgba(15,15,15,.55);
+
+    backdrop-filter:blur(18px);
+
+    color:white;
+
+    padding:30px;
+
+    border-radius:10px;
+
+    border:1px solid rgba(255,255,255,.08);
+
+}
+
+.card small{
+
+    opacity:.7;
+
+}
+
+.card h3{
+
+    margin-top:12px;
+
+    margin-bottom:25px;
+
+    font-weight:400;
+
+}
+
+.line{
+
+    width:100%;
+
+    height:1px;
+
+    background:rgba(255,255,255,.3);
+
+    margin-bottom:20px;
+
+}
+
+.card p{
+
+    opacity:.8;
+
+    font-size:.9rem;
+
+    line-height:1.7;
+
+}
+
+
+/* -------------------------------- */
+/* Responsive */
+/* -------------------------------- */
+
+@media(max-width:1000px){
+
+    header{
+
+        padding:25px;
+
+    }
+
+    .left-nav{
+
+        display:none;
+
+    }
+
+    .content{
+
+        left:60px;
+
+        transform:none;
+
+    }
+
+    .content h1{
+
+        font-size:4rem;
+
+    }
+
+    .card{
+
+        display:none;
+
+    }
+
+}
+
+@media(max-width:700px){
+
+    .page{
+
+        width:96%;
+
+        margin:20px auto;
+
+    }
+
+    .main{
+
+        min-height:560px;
+
+    }
+
+    .main img{
+
+        height:560px;
+
+    }
+
+    .content{
+
+        left:35px;
+
+        bottom:45px;
+
+    }
+
+    .content h1{
+
+        font-size:3rem;
+
+    }
+
+}
